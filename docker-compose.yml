@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: conax-db
+    environment:
+      POSTGRES_USER: conax
+      POSTGRES_PASSWORD: conax
+      POSTGRES_DB: conax
+    ports:
+      - "5432:5432"
+    volumes:
+      - conax-db-data:/var/lib/postgresql/data
+
+volumes:
+  conax-db-data:
