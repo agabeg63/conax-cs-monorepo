@@ -36,5 +36,5 @@ Cross-cutting tracks (run alongside the phases):
 
 ## Stack (current)
 
-- `conax-cs-be` — NestJS + Prisma + PostgreSQL (`docker-compose.yml` runs Postgres 16)
+- `conax-cs-be` — NestJS + Prisma + PostgreSQL (`docker-compose.yml` runs Postgres 18)
 - `conax-cs-fe` — Next.js (App Router)
