@@ -1,0 +1,56 @@
+name: CI
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: conax-cs-be
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: conax-cs-be/package-lock.json
+      - run: npm ci
+      # prisma.config.ts needs a DATABASE_URL, but generate never connects to it
+      - run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://x:x@localhost:5432/x
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: conax-cs-fe
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: conax-cs-fe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      # Creates the Next.js types that the type check needs
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  # Proves both images still build. Nothing is pushed.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build conax-cs-be
+      - run: docker build conax-cs-fe
