@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:16
+    image: postgres:18
     container_name: conax-db
     environment:
       POSTGRES_USER: conax
@@ -9,7 +9,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - conax-db-data:/var/lib/postgresql/data
+      # Since version 18, the image keeps its data in a folder per version under here
+      - conax-db18-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U conax -d conax"]
       interval: 2s
@@ -56,4 +57,4 @@ services:
       - api
 
 volumes:
-  conax-db-data:
+  conax-db18-data:
