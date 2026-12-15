@@ -8,3 +8,4 @@ dist/
 coverage/
 study/resume/
 study/resume-*.md
+*.tsbuildinfo

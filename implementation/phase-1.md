@@ -73,7 +73,7 @@ Guidelines:
 - Validate query params (pagination limits, slug format).
 - 404 for unknown or non-reviewed slugs.
 
-## Frontend (`apps/web`)
+## Frontend (`conax-cs-fe`)
 
 - `/categories` — list of categories.
 - `/categories/[slug]` — description + article cards.
@@ -83,7 +83,7 @@ Guidelines:
 
 ## Tasks (suggested order)
 
-1. Add `Category`, `Article`, `ArticleCategory`, and `ReviewStatus` to `apps/api/prisma/schema.prisma`; run a migration.
+1. Add `Category`, `Article`, `ArticleCategory`, and `ReviewStatus` to `conax-cs-be/prisma/schema.prisma`; run a migration.
 2. Write a seed script: ~5 categories and ~10–15 real, attributed articles.
 3. `CategoriesModule`: service + controller + DTOs.
 4. `ArticlesModule`: service + controller + DTOs, category filter, pagination.

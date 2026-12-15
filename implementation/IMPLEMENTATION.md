@@ -30,5 +30,5 @@ Index of implementation phases for Conax. Product direction and principles live 
 
 ## Stack (current)
 
-- `apps/api` — NestJS + Prisma + PostgreSQL (`docker-compose.yml` runs Postgres 16)
-- `apps/web` — Next.js (App Router)
+- `conax-cs-be` — NestJS + Prisma + PostgreSQL (`docker-compose.yml` runs Postgres 16)
+- `conax-cs-fe` — Next.js (App Router)
