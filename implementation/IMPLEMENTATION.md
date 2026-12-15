@@ -21,6 +21,12 @@ Index of implementation phases for Conax. Product direction and principles live 
 | 3 — Blogs | _to be written_ | — |
 | Later — Concerns + AI | _to be written_ | — |
 
+Cross-cutting tracks (run alongside the phases):
+
+| Track | File | Status |
+|---|---|---|
+| Infrastructure — dev (GCP) + prod (AWS) | [infra.md](infra.md) | Not started |
+
 ## Conventions for every phase
 
 - Each phase file lists: goal, scope / out of scope, data model, API, frontend, tasks, acceptance criteria, and what to learn.
