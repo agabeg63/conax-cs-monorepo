@@ -10,6 +10,50 @@ services:
       - "5432:5432"
     volumes:
       - conax-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conax -d conax"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  # One-off, not started by "up": docker compose run --rm --build migrate
+  # Uses the build stage because the runtime image has no Prisma schema or migrations.
+  migrate:
+    build:
+      context: ./conax-cs-be
+      target: build
+    command: ["npx", "prisma", "migrate", "deploy"]
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://conax:conax@db:5432/conax
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./conax-cs-be
+    init: true
+    environment:
+      PORT: 8001
+      DATABASE_URL: postgresql://conax:conax@db:5432/conax
+      WEB_ORIGIN: http://localhost:${WEB_PORT:-4001}
+    ports:
+      - "${API_PORT:-8001}:8001"
+    # The API connects at startup, so wait until Postgres accepts connections.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./conax-cs-fe
+    init: true
+    environment:
+      PORT: 4001
+      API_URL: http://api:8001
+    ports:
+      - "${WEB_PORT:-4001}:4001"
+    depends_on:
+      - api
 
 volumes:
   conax-db-data:

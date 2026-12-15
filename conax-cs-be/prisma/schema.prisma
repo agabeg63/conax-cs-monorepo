@@ -7,16 +7,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ConcernStatus {
-  OPEN
+enum ReviewStatus {
+  DRAFT
+  REVIEWED
   ARCHIVED
 }
 
-model Concern {
-  id          String        @id @default(uuid())
-  title       String        @db.VarChar(200)
-  description String        @db.VarChar(5000)
-  status      ConcernStatus @default(OPEN)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+model Article {
+  id           String       @id @default(uuid())
+  slug         String       @unique
+  title        String
+  summary      String
+  // Full text, only when the license allows it
+  body         String?
+  sourceName   String
+  sourceUrl    String       @unique
+  author       String?
+  license      String
+  language     String
+  // When the original was published
+  publishedAt  DateTime?
+  reviewStatus ReviewStatus @default(DRAFT)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
 }
