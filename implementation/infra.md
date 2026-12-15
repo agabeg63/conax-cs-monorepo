@@ -31,7 +31,7 @@ Mitigation: identical container images everywhere; all environment differences l
 ## Phase A — Make the apps portable (local)
 
 1. Multi-stage `Dockerfile` for `conax-cs-be` and `conax-cs-fe`; run both locally against the Compose Postgres.
-2. All config from env vars: `DATABASE_URL`, `PORT`, `WEB_ORIGIN`, API base URL. Commit `.env.example` files only.
+2. All config from env vars: `DATABASE_URL`, `PORT`, `WEB_ORIGIN`, `API_URL`. Commit only the `.env.*.example` files.
 3. `GET /health` on the API (later: a readiness check that pings the DB).
 4. **Next.js gotcha:** `NEXT_PUBLIC_*` values are inlined at build time. Fetch the API from server components using a runtime env var so a single web image works in every environment.
 5. Migrations run as a separate step before deploy, never on app start.

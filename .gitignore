@@ -3,7 +3,7 @@ dist/
 .next/
 .env
 .env.*
-!.env.example
+!.env.*.example
 .DS_Store
 coverage/
 study/resume/
