@@ -26,6 +26,7 @@ Cross-cutting tracks (run alongside the phases):
 | Track | File | Status |
 |---|---|---|
 | Infrastructure — dev (GCP) + prod (AWS) | [infra.md](infra.md) | Not started |
+| DevOps learning roadmap | [devops-roadmap.md](../study/devops-roadmap.md) | In progress (stage 1) |
 
 ## Conventions for every phase
 
